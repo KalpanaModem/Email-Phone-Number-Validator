@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+contacts.db
+contacts.db-*
+.env

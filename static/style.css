@@ -1,0 +1,402 @@
+
+:root {
+    --background: #faf8fc;
+    --sidebar: #e9ddf8;
+    --primary: #b49ad9;
+    --primary-hover: #a98acb;
+    --lavender: #d4bfea;
+    --pink: #fce1e8;
+    --mint: #ddf3e4;
+    --blue: #ddebfa;
+    --text: #4b405d;
+    --muted: #756980;
+    --white: #ffffff;
+    --border: #e5daef;
+}
+
+
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: var(--sidebar);
+    position: fixed;
+    padding: 30px 20px;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+}
+
+.sidebar h2 {
+    color: #72529b;
+    font-size: 28px;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    color: #756580;
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+.sidebar button {
+    width: 100%;
+    background: transparent;
+    color: #625174;
+    text-align: left;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.sidebar button:hover,
+.sidebar button.active-nav {
+    background: var(--lavender);
+    color: #50366d;
+}
+
+.sidebar .exit-btn {
+    color: #994661;
+    margin-top: 25px;
+    background: var(--pink);
+}
+
+.sidebar .exit-btn:hover {
+    background: #f5c9d7;
+}
+
+.sidebar button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* Main Content */
+
+.main {
+    margin-left: 250px;
+    padding: 40px;
+}
+
+header {
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 30px;
+    color: #59436e;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    color: #59436e;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Dashboard Cards */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px #b49ad912;
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-card:nth-child(1) {
+    background: var(--blue);
+}
+
+.stat-card:nth-child(2) {
+    background: var(--pink);
+}
+
+.stat-card:nth-child(3) {
+    background: var(--mint);
+}
+
+.stat-card p {
+    color: #625174;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.stat-card h2 {
+    color: #59436e;
+    font-size: 36px;
+    margin: 0;
+}
+
+
+/* Content Panels */
+
+.panel {
+    background: var(--white);
+    padding: 32px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 25px #b49ad912;
+}
+
+.panel p {
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+
+/* Labels and Input Fields */
+
+label {
+    display: block;
+    font-weight: 600;
+    color: #625174;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fcfaff;
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+input::placeholder {
+    color: #81758d;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px #e9ddf880;
+    background: white;
+}
+
+
+/* Buttons */
+
+button {
+    background: var(--primary);
+    color: #30213f;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: var(--primary-hover);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:focus-visible {
+    outline: 2px solid #72529b;
+    outline-offset: 3px;
+}
+
+
+/* Validation Results */
+
+.result {
+    margin-top: 20px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.success {
+    background: var(--mint);
+    color: #32694a;
+    padding: 15px;
+    border: 1px solid #bce3cb;
+}
+
+.error {
+    background: var(--pink);
+    color: #994661;
+    padding: 15px;
+    border: 1px solid #efc4d1;
+}
+
+
+/* Contact Table */
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 22px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee7f5;
+}
+
+th {
+    background: var(--sidebar);
+    color: #625174;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background: #fcfaff;
+}
+
+tr:hover {
+    background: #f4edf9;
+}
+
+
+/* Delete Button */
+
+.delete-btn {
+    background: var(--pink);
+    color: #994661;
+    padding: 9px 16px;
+    border-radius: 8px;
+}
+
+.delete-btn:hover {
+    background: #f5c9d7;
+}
+
+
+/* Footer */
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 15px;
+}
+
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--lavender);
+    border-radius: 10px;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+
+    .stat-card {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
